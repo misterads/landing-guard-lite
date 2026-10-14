@@ -60,7 +60,7 @@ var CONFIG = {
 };
 
 // Where the full edition is sold. Replaced before publishing this file.
-var LGL_STORE_URL = '{{STORE_URL}}';
+var LGL_STORE_URL = 'https://carlesmister.gumroad.com/l/landing-guard';
 
 function main() {
   var cfg = lgConfig(CONFIG);

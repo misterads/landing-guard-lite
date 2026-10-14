@@ -77,7 +77,7 @@ Lite tells you which ads point to a broken page. The full edition, **Landing Gua
 | Google Sheet log | No | Yes |
 | License | MIT | Commercial |
 
-Get Landing Guard: {{STORE_URL}}
+Get Landing Guard: https://carlesmister.gumroad.com/l/landing-guard
 
 The URL-checking code (cleaning, batching, confirmation, classification) is the same in both editions, and `CONFIG` uses the same key names, so your settings carry over if you upgrade. Settings that only exist in the full edition (`DRY_RUN`, `LABEL_NAME`, `REACTIVATE_ADS`, `MAX_PAUSES_PER_RUN`, `SHEET_URL`) are ignored by Lite: Lite contains no code that changes your account, whatever the configuration says.
 

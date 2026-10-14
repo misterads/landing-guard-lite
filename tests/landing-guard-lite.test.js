@@ -140,9 +140,9 @@ test('no third-party domains or branding: example.com is the only domain allowed
   const domains = (LITE.split(storeUrl).join('').match(/\b[a-z0-9-]+\.(com|es|net|org|io|co|br|de|fr|uk)\b/gi) || []);
   domains.forEach(d => assert.equal(d.toLowerCase(), 'example.com', 'unexpected domain in script: ' + d));
 });
-test('{{STORE_URL}} placeholder appears exactly once, in LGL_STORE_URL', () => {
-  assert.equal(LITE.split('{{STORE_URL}}').length - 1, 1);
-  assert(LITE.includes("var LGL_STORE_URL = '{{STORE_URL}}';"));
+test('https://carlesmister.gumroad.com/l/landing-guard placeholder appears exactly once, in LGL_STORE_URL', () => {
+  assert.equal(LITE.split('https://carlesmister.gumroad.com/l/landing-guard').length - 1, 1);
+  assert(LITE.includes("var LGL_STORE_URL = 'https://carlesmister.gumroad.com/l/landing-guard';"));
 });
 test('defaults: generic User-Agent, same codes as the full edition', () => {
   const ctx = vm.createContext({}); vm.runInContext(LITE, ctx);
@@ -268,7 +268,7 @@ test('config validation rejects typos', () => {
 });
 
 // --- email and upgrade block -----------------------------------------------------
-test('email: the upgrade block (pause, reactivate, MCC, {{STORE_URL}} link) is the last thing in the report', () => {
+test('email: the upgrade block (pause, reactivate, MCC, https://carlesmister.gumroad.com/l/landing-guard link) is the last thing in the report', () => {
   const c = sandbox(WORST, WORST_NET);
   c.main();
   const m = c.st.emails[0];
@@ -283,16 +283,16 @@ test('email: the upgrade block (pause, reactivate, MCC, {{STORE_URL}} link) is t
   assert(/would have paused 4 of these ads automatically/.test(block));
   assert(/turn them back on/.test(block) && /Reactivates only the ads it paused/.test(block));
   assert(/Manager account \(MCC\) edition/.test(block));
-  assert(block.includes('<a href="{{STORE_URL}}">{{STORE_URL}}</a>'));
+  assert(block.includes('<a href="https://carlesmister.gumroad.com/l/landing-guard">https://carlesmister.gumroad.com/l/landing-guard</a>'));
   assert(m.htmlBody.endsWith('</div></div>'), 'nothing after the upgrade block');
   assert(/nothing in the account was changed/.test(m.htmlBody));
 });
-test('email: once {{STORE_URL}} is replaced, the real link is in the email and in the log', () => {
-  const src = LITE.replace('{{STORE_URL}}', 'https://store.example.com/landing-guard');
+test('email: once https://carlesmister.gumroad.com/l/landing-guard is replaced, the real link is in the email and in the log', () => {
+  const src = LITE.replace('https://carlesmister.gumroad.com/l/landing-guard', 'https://store.example.com/landing-guard');
   const c = sandbox(WORST, WORST_NET, {}, src);
   c.main();
   assert(c.st.emails[0].htmlBody.includes('<a href="https://store.example.com/landing-guard">'));
-  assert(!c.st.emails[0].htmlBody.includes('{{STORE_URL}}'));
+  assert(!c.st.emails[0].htmlBody.includes('https://carlesmister.gumroad.com/l/landing-guard'));
   assert(c.st.logs.some(l => l.includes('https://store.example.com/landing-guard')));
 });
 test('email: upgrade block also present when nothing is broken (SEND_EMAIL always)', () => {
@@ -358,7 +358,7 @@ test('email: if MailApp rejects the HTML report, a short text email (with the st
   c.main();
   assert.equal(c.st.emails.length, 1);
   assert(/\[short\]$/.test(c.st.emails[0].subject));
-  assert(c.st.emails[0].body.includes('1 ads with a broken landing page') && c.st.emails[0].body.includes('{{STORE_URL}}'));
+  assert(c.st.emails[0].body.includes('1 ads with a broken landing page') && c.st.emails[0].body.includes('https://carlesmister.gumroad.com/l/landing-guard'));
 });
 test('destinations: ad URLs (Search) are not repeated as "without a classic ad", transient ones neither', () => {
   const S = 'https://a.test/search-404', P = 'https://a.test/pmax-404';
