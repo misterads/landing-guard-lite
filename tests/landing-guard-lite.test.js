@@ -61,6 +61,9 @@ function sandbox(spec, net, configPatch, source) {
     labels: () => ({ get: () => iter(labels) }),
     search: q => {
       assert(q.includes('FROM landing_page_view'));
+      // GAQL: campaign fields used in WHERE must also be in SELECT (EXPECTED_REFERENCED_FIELD_IN_SELECT_CLAUSE, seen live 04-12-2026)
+      const [gaqlSel, gaqlWhere = ''] = q.split(' WHERE ');
+      (gaqlWhere.match(/\bcampaign\.\w+/g) || []).forEach(f => assert(gaqlSel.includes(f), 'GAQL: ' + f + ' used in WHERE must be in SELECT'));
       return iter((spec.others || []).map(([campaign, channel, url]) => ({ campaign: { name: campaign, advertisingChannelType: channel }, landingPageView: { unexpandedFinalUrl: url } })));
     }
   };

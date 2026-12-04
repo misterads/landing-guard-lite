@@ -1,5 +1,5 @@
 /**
- * Landing Guard Lite 1.0.0 - free, report-only edition (one account)
+ * Landing Guard Lite 1.0.1 - free, report-only edition (one account)
  * Google Ads Script that checks the landing pages of your ads and emails you
  * a report of the ones that are really broken (404, 410, 5xx confirmed by a
  * second request). Firewall / bot-protection answers (403, 429, 503...) are
@@ -81,7 +81,7 @@ function main() {
 // LANDING GUARD LITE - do not edit below this line unless you know what you
 // are doing.
 // ===========================================================================
-var LG_VERSION = '1.0.0';
+var LG_VERSION = '1.0.1';
 // Google: 200 KB per email body for consumer accounts, 400 KB for Workspace.
 var LG_EMAIL_MAX_BYTES = 150000;
 // Google Ads selectors return at most 50,000 results by default.
@@ -287,7 +287,7 @@ function lgRunAccount(cfg, deadline) {
   if (read >= LG_ITERATOR_LIMIT) out.notes.push('Google Ads returned ' + read + ' enabled ads, the most a script selector returns by default: any ads beyond that were not checked.');
   if (cfg.CHECK_OTHER_DESTINATIONS) {
     try {
-      var rows = AdsApp.search('SELECT campaign.name, campaign.advertising_channel_type, landing_page_view.unexpanded_final_url ' +
+      var rows = AdsApp.search('SELECT campaign.name, campaign.status, campaign.advertising_channel_type, landing_page_view.unexpanded_final_url ' +
         'FROM landing_page_view WHERE campaign.status = \'ENABLED\' AND metrics.clicks > 0 AND segments.date DURING LAST_30_DAYS');
       while (rows.hasNext()) {
         var r = rows.next(), lu = (r.landingPageView || {}).unexpandedFinalUrl;
