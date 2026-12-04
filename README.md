@@ -1,5 +1,7 @@
 # Landing Guard Lite
 
+![License: MIT](https://img.shields.io/badge/license-MIT-green) ![Google Ads Script](https://img.shields.io/badge/Google%20Ads-Script-blue) ![Read-only](https://img.shields.io/badge/account%20changes-none-lightgrey)
+
 A free Google Ads Script that checks the landing pages of your ads and emails you a report of the ones that are **really** broken.
 
 - **Report only.** It never pauses, enables or labels anything in your account: it reads your ads, requests your landing pages and sends you an email. That is all.
@@ -81,6 +83,18 @@ Get Landing Guard: https://carlesmister.gumroad.com/l/landing-guard
 
 The URL-checking code (cleaning, batching, confirmation, classification) is the same in both editions, and `CONFIG` uses the same key names, so your settings carry over if you upgrade. Settings that only exist in the full edition (`DRY_RUN`, `LABEL_NAME`, `REACTIVATE_ADS`, `MAX_PAUSES_PER_RUN`, `SHEET_URL`) are ignored by Lite: Lite contains no code that changes your account, whatever the configuration says.
 
+## The set
+
+Three free, read-only Google Ads Scripts, one for each silent failure:
+
+| Script | Watches |
+|---|---|
+| [Landing Guard Lite](https://github.com/misterads/landing-guard-lite) | Ads that point to a really broken page |
+| [Tracking Alarm Lite](https://github.com/misterads/tracking-alarm-lite) | Spend without conversions, conversion-rate collapse |
+| [Account Watchdog Lite](https://github.com/misterads/account-watchdog-lite) | Spend spikes and drops, account not serving |
+
+Run several accounts or want one subscription for all three, MCC editions and white-label reports? See [Ads Scripts Pro](https://carlesmister.gumroad.com/l/ads-scripts-pro) (EUR 29/month).
+
 ## Tests
 
 Requires Node.js, no dependencies to install (last run with Node.js 22.18.0):
@@ -92,6 +106,10 @@ node tests/landing-guard-lite.test.js
 The tests load the script in a sandbox with test doubles for `AdsApp`, `UrlFetchApp`, `MailApp` and `Utilities`; nothing talks to Google or to the network. Every ad and the `AdsApp` object are wrapped in a recorder, and the tests fail if the script ever touches `pause()`, `enable()`, `applyLabel()`, `removeLabel()` or `createLabel()`, or any member that is not read-only.
 
 One test compares the URL-checking functions with the full edition and is skipped in this repository, because the full edition is not included.
+
+## Feedback
+
+Found a false positive, or a failure this does not catch? Open an issue with the (anonymised) log. Pull requests are welcome.
 
 ## License
 
